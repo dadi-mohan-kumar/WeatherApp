@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather App</title>
+  <link rel="stylesheet" th:href="@{/Style.css}">
+</head>
+<body> 
+	<center>
+		<div class="container" style="width:50%; border: 2px solid black; background-color: antiquewhite; margin: 15%;">
+		    <h2>🌤️ Weather of the city</h2>
+		    <form action="/weather" method="post">
+		      <input type="text" name="city" placeholder="Enter city name" required />
+		      <button type="submit">Get Weather</button>
+		    </form>
+
+		    <div th:if="${weather != null}">
+		      <h3>Weather in <span th:text="${weather.city}"></span>:</h3>
+		      <p>🌡️ Temp: <span th:text="${weather.temperature}"></span> °C</p>
+		      <p>☁️ Desc: <span th:text="${weather.description}"></span></p>
+		      <p>💧 Humidity: <span th:text="${weather.humidity}"></span>%</p>
+		    </div>
+
+			<div th:if="${error != null}" style="color: red;">
+			      <p class="error">⚠️ <span th:text="${error}"></span></p>
+			 </div>
+		  </div>
+	</center>
+	
+	<!--<div>
+		<form action="/weather/aboutme" method="post">
+			<input type="button" value="About Me"/>
+			
+		</form>
+		
+	</div>-->
+  
+</body>
+</html>
